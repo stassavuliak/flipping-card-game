@@ -1,7 +1,11 @@
-const card = document.querySelector(".card");
+const cardWrap = document.querySelector(".card-wrap");
 
-card.addEventListener("click", function () {
-  card.classList.toggle("flipped");
+cardWrap.addEventListener("click", (event) => {
+  const card = event.target.closest(".card");
+
+  if (!card) return;
+
+  card.classList.add("flipped");
 
   setTimeout(() => {
     card.classList.remove("flipped");
